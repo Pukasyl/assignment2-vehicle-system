@@ -1,9 +1,9 @@
 # Assignment 2: Vehicle Management System
 
 **Course topic:** Object-Oriented Programming — Inheritance and Abstraction
-**Author:** _<your name, group>_
+**Author:** Nurasyl Zhumagazin
 
-## A. Project Overview
+## Project Overview
 
 ### Purpose
 The Vehicle Management System is a small Java console application that models different kinds of vehicles (car, motorcycle, truck, electric car) and the drivers who operate them. Its goal is to practise the core OOP ideas of inheritance, abstraction, composition/aggregation and polymorphism on a simple, realistic domain.
@@ -21,7 +21,7 @@ The Vehicle Management System is a small Java console application that models di
 
 > **Note on composition vs aggregation.** In strict UML, composition means the part cannot exist without its owner and belongs to exactly one owner. Because one `Driver` is shared by several vehicles here, the relationship is technically **aggregation**. The "has-a Driver" field inside `Vehicle` is the composition-style part of the requirement; the sharing of a single `Driver` object between vehicles is the aggregation part.
 
-## B. Class Hierarchy
+##  Class Hierarchy
 
 ```
 Vehicle (abstract)
@@ -63,18 +63,18 @@ UML diagram: ![UML diagram](docs/uml-diagram.png)
 
 Null handling: a `null` brand becomes `"Unknown"`, a `null` fuel type becomes `"Unknown"`, and `displayDriver()` prints "no driver assigned" instead of throwing a `NullPointerException`.
 
-## C. Instructions to Compile and Run
+##  Instructions to Compile and Run
 
 Requirements: JDK 11 or newer.
 
 ```bash
 cd src
 javac *.java
-java Main            # run the demo program
-java VehicleTests    # run the self-made tests
+java Main            
+java VehicleTests    
 ```
 
-## D. Screenshots
+##  Screenshots
 
 **Program output (`java Main`)**
 
@@ -96,11 +96,10 @@ java VehicleTests    # run the self-made tests
 
 Result: **13 passed, 0 failed.**
 
-## E. Reflection
+## Reflection
 
 Inheritance made the design much simpler: the fields and methods that every vehicle shares (`brand`, `year`, `displayInfo()`, driver handling) are written once in `Vehicle`, and the subclasses only add what is specific to them. Adding a new type, such as `ElectricCar`, took a few lines because most of the work was already inherited, and the abstract class guarantees that no vehicle can be created without defining how its engine starts and stops. Method overriding let the same call in the loop (`v.startEngine()`) behave differently for a car, a motorcycle and a truck, so `Main` never needs `if`/`instanceof` checks to decide what to do.
 
-The trickiest part was choosing access levels. Making `brand` and `year` `protected` is convenient, because subclasses can use them directly, but it also lets every subclass and every class in the same package change them, which weakens encapsulation; `private` fields with getters are safer. Package-private (default) access is easy to apply by accident, since forgetting a modifier silently restricts the method to the package, and I had to remember that overriding a method cannot reduce its visibility. I also had to be careful with the difference between composition and aggregation: since one driver is shared by several vehicles, the relationship is really aggregation, and null checks were needed so that a vehicle without a driver does not crash the program.
 
 ## Repository Structure
 

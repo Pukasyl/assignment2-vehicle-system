@@ -1,7 +1,4 @@
-/**
- * Minimal self-made tests (no external libraries needed).
- * Run: javac *.java && java VehicleTests
- */
+
 public class VehicleTests {
 
     private static int passed = 0;
@@ -18,7 +15,6 @@ public class VehicleTests {
     }
 
     public static void main(String[] args) {
-        // --- constructor chaining via super ---
         Car car = new Car("Toyota", 2020, 4, "Petrol");
         check("Car: super() set brand", car.getBrand().equals("Toyota"));
         check("Car: super() set year", car.getYear() == 2020);
@@ -35,7 +31,6 @@ public class VehicleTests {
         check("ElectricCar: indirect inheritance, fuel set by Car", ev.getFuelType().equals("Electric"));
         check("ElectricCar is a Car and a Vehicle", (Object) ev instanceof Car && (Object) ev instanceof Vehicle);
 
-        // --- overridden methods run without errors, polymorphically ---
         Vehicle[] all = {car, moto, truck, ev};
         boolean ok = true;
         try {
@@ -51,14 +46,12 @@ public class VehicleTests {
         check("Array stores different vehicle types",
                 all[0] instanceof Car && all[1] instanceof Motorcycle && all[2] instanceof Truck);
 
-        // --- Driver <-> Vehicle relationships ---
         Driver d = new Driver("Alice", "KZ-1");
         car.setDriver(d);
         moto.setDriver(d);
         check("Vehicle stores its driver", car.getDriver() == d);
         check("One driver shared by many vehicles (aggregation)", car.getDriver() == moto.getDriver());
 
-        // --- null safety ---
         Vehicle noDriver = new Truck(null, 2000, 1.0, 2);
         check("Null brand falls back to Unknown", noDriver.getBrand().equals("Unknown"));
         boolean safe = true;
@@ -68,7 +61,6 @@ public class VehicleTests {
             safe = false;
         }
         check("displayDriver() is null-safe", safe);
-
         System.out.println();
         System.out.println("Result: " + passed + " passed, " + failed + " failed");
         if (failed > 0) {
